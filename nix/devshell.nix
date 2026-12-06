@@ -14,7 +14,6 @@ pkgs.mkShell {
     typst
     wasm-pack
     zenity
-    z3
   ];
   buildInputs = platform;
   shellHook = ''

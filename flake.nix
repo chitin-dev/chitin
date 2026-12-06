@@ -3,10 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    fstar.url = "github:FStarLang/FStar";
   };
 
-  outputs = { self, nixpkgs, fstar }:
+  outputs = { self, nixpkgs }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forEachSystem = nixpkgs.lib.genAttrs systems;
@@ -18,7 +17,6 @@
         in {
           default = import ./nix/devshell.nix { inherit pkgs platform; };
           docs = import ./nix/docs.nix { inherit pkgs; };
-          formal = import ./nix/formal.nix { inherit pkgs fstar; };
         });
     };
 }
