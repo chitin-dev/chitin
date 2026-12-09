@@ -74,6 +74,10 @@ docs-build:
 docs-serve:
   shiroa serve --mode dyn-paged docs
 
+# Install the documentation generator used by `docs-build` and `docs-serve`.
+docs-install:
+  cargo install --git https://github.com/Myriad-Dreamin/shiroa --locked shiroa
+
 build-desktop-release:
   cargo build -p chitin-desktop --profile release-size --locked
 
