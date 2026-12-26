@@ -10,9 +10,10 @@ Chitin is a Rust workspace. Core crates live under `crates/`:
   views.
 
 Static assets are in `assets/`, including app logos and SVG icons. Project
-planning lives in `ROADMAP.md` and draft notes may appear in `.temp/`. CI
-configuration is in `.github/workflows/`, and issue/PR templates are in
-`.github/`.
+planning lives in `ROADMAP.md` and draft notes may appear in `.temp/`. User-facing
+documentation lives in `docs/` (built with Shiroa); standalone inquiry-based
+principle reports live in `reports/` (compiled with Typst). CI configuration is
+in `.github/workflows/`, and issue/PR templates are in `.github/`.
 
 ## Build, Test, and Development Commands
 
@@ -25,6 +26,20 @@ configuration is in `.github/workflows/`, and issue/PR templates are in
   directory as the workspace.
 - `cargo bench -p chitin-ui --bench tree_virtualization`: run tree
   virtualization benchmarks.
+- `just docs-build` / `just docs-serve`: build or serve the user-facing Shiroa
+  documentation in `docs/`.
+- `just report <path>`: compile one standalone principle report under
+  `reports/` with Typst.
+
+## Reports
+
+`reports/` mirrors Obsino's inquiry-report leaf layout: one topic/object per
+leaf folder with `keywords.yaml`, optional `src/`, and
+`report/<object-slug>-report.typ` plus `report/figures/source.yaml`. Copy
+`reports/.templates/` to start a new leaf; see `reports/README.md` for the
+layout, authoring steps, and build commands. `docs/` stays user-facing and
+should not accumulate architecture or mechanism explanations that belong in a
+standalone report.
 
 ## Coding Style & Naming Conventions
 

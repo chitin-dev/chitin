@@ -7,8 +7,7 @@
 == 1.1 Inspecting and validating crystal structures
 <inspecting-and-validating-structures>
 
-The `chitin structure` commands read local PDB and PDBx/mmCIF files through the
-same public readers used by the rest of the project.
+The `chitin structure` commands read local PDB and PDBx/mmCIF files.
 
 === 1.1.1 Inspect
 <structure-inspect>

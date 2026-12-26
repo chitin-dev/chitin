@@ -10,8 +10,11 @@ pkgs.mkShell {
   ];
   shellHook = ''
     unset LD_LIBRARY_PATH LD_PRELOAD NIX_LD NIX_LD_LIBRARY_PATH
-    echo "Chitin documentation shell"
-    echo "Install Shiroa 0.4.0 with: cargo install shiroa --version 0.4.0 --locked"
-    echo "Then run: just docs-build"
+    # `cargo install` writes here, and Shiroa is not packaged in nixpkgs.
+    export PATH="$HOME/.cargo/bin:$PATH"
+    if ! command -v shiroa >/dev/null 2>&1; then
+      echo "Chitin documentation shell"
+      echo "Shiroa is not installed. Run: just docs-install"
+    fi
   '';
 }

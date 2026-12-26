@@ -13,9 +13,9 @@ chitin db --help
 chitin databases --help
 ```
 
-This page is the home for database-related command documentation. The first
-workflow is downloading structures from the RCSB Protein Data Bank; additional
-providers and database operations can be documented here as they are added.
+This page covers database-related commands. The first workflow is downloading
+structures from the RCSB Protein Data Bank; additional providers and database
+operations are documented here as they are added.
 
 == 1.1 RCSB structure download
 <rcsb-structure-download>

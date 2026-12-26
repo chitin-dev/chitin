@@ -1,0 +1,8 @@
+# Queryable metadata for this leaf.
+title: "Report title"
+topic: "Topic"
+object: "Object"
+report: "report/<object-slug>-report.typ"
+keywords:
+  - "keyword one"
+  - "keyword two"

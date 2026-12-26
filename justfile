@@ -74,6 +74,14 @@ docs-build:
 docs-serve:
   shiroa serve --mode dyn-paged docs
 
+# Compile one standalone principle report under reports/.
+report path:
+  typst compile --root . "{{path}}"
+
+# Install the documentation generator used by `docs-build` and `docs-serve`.
+docs-install:
+  cargo install --git https://github.com/Myriad-Dreamin/shiroa --locked shiroa
+
 build-desktop-release:
   cargo build -p chitin-desktop --profile release-size --locked
 
@@ -85,3 +93,48 @@ build-cli-release:
   cargo build -p chitin --release --locked
 
 build-release: build-desktop-release build-cli-release
+
+# Print one crate's module/type/function tree.
+modules crate="chitin-bio":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [[ "{{crate}}" == -* ]]; then
+    echo "usage: just modules <crate>" >&2
+    exit 2
+  fi
+  if command -v cargo-modules >/dev/null 2>&1; then
+    exec cargo modules structure --package {{crate}} --lib
+  fi
+  exec nix shell nixpkgs#cargo-modules -c cargo modules structure --package {{crate}} --lib
+
+# Render one crate's own/dependency graph as SVG (writes into target/graphs).
+# Usage: just graph chitin-bio structure::model::*
+graph crate="chitin-bio" focus="":
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if [[ "{{crate}}" == -* ]]; then
+    echo "usage: just graph <crate> [focus]" >&2
+    exit 2
+  fi
+  mkdir -p target/graphs
+  focus_args=()
+  if [[ -n "{{focus}}" ]]; then
+    focus_args=(--focus-on "{{replace(crate, "-", "_")}}::{{focus}}")
+  fi
+  if command -v cargo-modules >/dev/null 2>&1; then
+    run=(cargo modules)
+  else
+    run=(nix shell nixpkgs#cargo-modules -c cargo modules)
+  fi
+  "${run[@]}" dependencies \
+    --package {{crate}} --lib \
+    --no-externs --no-sysroot --no-uses --no-fns --no-traits \
+    "${focus_args[@]}" \
+    | dot -Tsvg > "target/graphs/{{crate}}.svg"
+  echo "wrote target/graphs/{{crate}}.svg"
+
+# Build clickable API docs for one crate, including private items.
+# Output: target/doc/<crate>/index.html
+rustdoc crate="chitin-bio":
+  cargo doc --package {{crate}} --no-deps --document-private-items --offline
+  @echo "wrote target/doc/{{replace(crate, "-", "_")}}/index.html"
