@@ -1,0 +1,3 @@
+# Compiled report outputs are local artifacts; commit only Typst sources and
+# reproducible figure/source inputs.
+*.pdf

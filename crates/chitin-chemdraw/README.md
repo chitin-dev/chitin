@@ -4,11 +4,6 @@ Frontend-independent 2D molecular layout, depiction, and SVG export. This
 crate produces renderer-neutral drawing data; it is not a GPUI widget or an
 editor.
 
-The design and algorithms are documented in the developer documentation:
-
-- [Drawing pipeline](../../docs/src/architecture/chemdraw/overview.typ)
-- [Layout algorithms](../../docs/src/architecture/chemdraw/layout.typ)
-
 The public pipeline is:
 
 ```text

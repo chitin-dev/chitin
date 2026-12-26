@@ -4,12 +4,8 @@
 = 1 Shell completion
 <shell-completion>
 
-Chitin's shell completion is generated from the CLI definition at runtime by
-the #link("https://crates.io/crates/clap_complete")[`clap_complete`] crate. The
-`chitin` command is defined with #link("https://crates.io/crates/clap")[`clap`],
-and the completion generator receives that same command schema, so subcommands,
-options, and value choices stay aligned with the CLI instead of being maintained
-as separate shell-specific files.
+Chitin's shell completion prints a completion script for the selected shell.
+Subcommands, options, and value choices match the installed `chitin` command:
 
 Generate a completion script for the shell you use:
 
